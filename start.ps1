@@ -48,7 +48,7 @@ if ($BackendOnly) {
 # Start webapp frontend
 $WebRoot = Join-Path $ScriptRoot "webapp"
 if (Test-Path $WebRoot) {
-    Start-Process -NoNewWindow -FilePath "cmd.exe" -ArgumentList "/c npm run dev -- --port $FrontendPort --host" -WorkingDirectory $WebRoot
+    Start-Process -NoNewWindow -FilePath "cmd.exe" -ArgumentList "/c npm run dev -- --port $FrontendPort --host 127.0.0.1" -WorkingDirectory $WebRoot
 }
 
 if (-not $NoBrowser) {
